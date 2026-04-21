@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* ── Design Tokens (Tailwind v4 @theme) ── */
+@theme {
+  --color-dojo-bg: #0D0D1A;
+  --color-dojo-surface: #14142B;
+  --color-dojo-card: #1C1C3A;
+  --color-dojo-border: #2A2A52;
+  --color-dojo-accent: #C0392B;
+  --color-dojo-accent-light: #E74C3C;
+  --color-dojo-accent-glow: rgba(192, 57, 43, 0.35);
+  --color-dojo-gold: #D4A017;
+  --color-dojo-gold-light: #F1C40F;
+  --color-dojo-text: #FFFFFF;
+  --color-dojo-text-muted: #8888AA;
+  --color-dojo-text-dim: #555577;
+  --color-dojo-success: #27AE60;
+  --color-dojo-danger: #E74C3C;
+
+  --font-family-display: 'Outfit', sans-serif;
+  --font-family-jp: 'Noto Sans JP', sans-serif;
+}
+
+/* ── Base ── */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-dojo-bg);
+  color: var(--color-dojo-text);
+  font-family: var(--font-family-display);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-dojo-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-dojo-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-dojo-accent); }
+
+/* ── Dojo Geometric Border Utility ── */
+.dojo-border {
+  border: 2px solid var(--color-dojo-border);
+  position: relative;
+}
+.dojo-border::before,
+.dojo-border::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-dojo-accent);
+}
+.dojo-border::before {
+  top: -2px; left: -2px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.dojo-border::after {
+  bottom: -2px; right: -2px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* Corner accents — extra pair */
+.dojo-border-full::before {
+  top: -2px; right: -2px;
+  left: auto;
+  border-top: 2px solid var(--color-dojo-accent);
+  border-right: 2px solid var(--color-dojo-accent);
+  border-left: none;
+}
+.dojo-border-full::after {
+  bottom: -2px; left: -2px;
+  right: auto;
+  border-bottom: 2px solid var(--color-dojo-accent);
+  border-left: 2px solid var(--color-dojo-accent);
+  border-right: none;
+}
+
+/* ── Glow Pulse ── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 15px var(--color-dojo-accent-glow); }
+  50% { box-shadow: 0 0 35px var(--color-dojo-accent-glow), 0 0 60px rgba(192,57,43,0.15); }
+}
+.dojo-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ── Kanji watermark ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(-12deg); }
+  50% { transform: translateY(-15px) rotate(-12deg); }
+}
+.kanji-watermark {
+  position: fixed;
+  bottom: -40px;
+  right: -20px;
+  font-family: var(--font-family-jp);
+  font-size: 18rem;
+  font-weight: 900;
+  color: rgba(192, 57, 43, 0.04);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  animation: float 8s ease-in-out infinite;
+}
+
+/* ── Chat bubble styling ── */
+.chat-bubble-user {
+  background: linear-gradient(135deg, var(--color-dojo-accent) 0%, #8B1A1A 100%);
+  border-radius: 16px 16px 4px 16px;
+}
+.chat-bubble-sensei {
+  background: linear-gradient(135deg, var(--color-dojo-card) 0%, var(--color-dojo-surface) 100%);
+  border: 1px solid var(--color-dojo-border);
+  border-radius: 16px 16px 16px 4px;
+}
+
+/* ── Page transition ── */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Typing indicator dots ── */
+@keyframes typing-pulse {
+  0%, 60%, 100% { opacity: 0.25; transform: scale(0.8); }
+  30% { opacity: 1; transform: scale(1.2); }
+}
+.typing-dot {
+  animation: typing-pulse 1.4s ease-in-out infinite;
+}
+
+/* ── Input styling ── */
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  background: var(--color-dojo-surface);
+  border: 1.5px solid var(--color-dojo-border);
+  color: var(--color-dojo-text);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: var(--font-family-display);
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-dojo-accent);
+  box-shadow: 0 0 0 3px var(--color-dojo-accent-glow);
+}
+
+/* ── Padlock Lock-In Animation ── */
+@keyframes shackle-close {
+  0% {
+    d: path("M24 34 V28 A16 16 0 0 1 56 28 V28");
+    opacity: 0.5;
+  }
+  60% {
+    d: path("M24 34 V24 A16 16 0 0 1 56 24 V34");
+    opacity: 1;
+  }
+  80% {
+    transform: scale(1.08);
+  }
+  100% {
+    d: path("M24 34 V24 A16 16 0 0 1 56 24 V34");
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes padlock-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) translateY(-5px);
+  }
+  70% {
+    transform: scale(0.95) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes padlock-text-in {
+  0% { opacity: 0; transform: translateY(10px); letter-spacing: 0.6em; }
+  100% { opacity: 1; transform: translateY(0); letter-spacing: 0.25em; }
+}
+
+.padlock-anim {
+  animation: padlock-appear 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.padlock-anim .shackle-close {
+  animation: shackle-close 0.6s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.padlock-text {
+  animation: padlock-text-in 0.5s 0.6s ease-out both;
+}
+
+/* ── Dramatic Countdown ── */
+@keyframes dramatic-in {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.dramatic-entrance {
+  animation: dramatic-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes count-pop {
+  0% { opacity: 0; transform: scale(2); }
+  50% { opacity: 1; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.dramatic-count {
+  animation: count-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Category bar fill animation ── */
+@keyframes bar-fill {
+  from { width: 0%; }
+}
+.category-bar {
+  animation: bar-fill 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Oversized grade text ── */
+.text-9xl {
+  font-size: 8rem;
+  line-height: 1;
+}
+
